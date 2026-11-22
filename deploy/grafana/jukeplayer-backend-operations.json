@@ -1,0 +1,1068 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "description": "Log-derived operational view of the Jukeplayer backend. Loki labels: job=jukeplayer, app=jukeplayer_backend. WARNING labels depend on the 2026-11-22 Alloy parser fix; older warning lines lack app/module labels.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Backend log lines (1h)",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"}[1h]))",
+          "refId": "A",
+          "queryType": "instant",
+          "instant": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "description": "All labelled backend log lines in the last hour."
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Errors (1h)",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", level=\"ERROR\"}[1h]))",
+          "refId": "A",
+          "queryType": "instant",
+          "instant": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "description": "Lines labelled level=ERROR."
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Warnings (1h)",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", level=~\"WARN|WARNING\"}[1h]))",
+          "refId": "A",
+          "queryType": "instant",
+          "instant": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 10
+              },
+              {
+                "color": "red",
+                "value": 100
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "description": "WARN and WARNING lines; WARNING labels require the 2026-11-22 Alloy parser fix."
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Backend startups",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"} |= \"Jukebox app startup complete\" [$__range]))",
+          "refId": "A",
+          "queryType": "instant",
+          "instant": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "description": "Count of 'Jukebox app startup complete' in the selected range."
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Unlabelled backend lines (24h)",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\"} |= \"jukeplayer_backend\" [24h])) - sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"}[24h]))",
+          "refId": "A",
+          "queryType": "instant",
+          "instant": true
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "description": "Historical warning gap: lines containing jukeplayer_backend but no app label. Should fall to 0 after the parser fix."
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Log volume by level",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum by (level) (count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"}[$__interval]))",
+          "refId": "A",
+          "queryType": "range",
+          "legendFormat": "{{level}}"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "spanNulls": false,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Errors by module",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum by (module) (count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", level=\"ERROR\"}[$__interval]))",
+          "refId": "A",
+          "queryType": "range",
+          "legendFormat": "{{module}}"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "spanNulls": false,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "description": "Error lines grouped by Python logger."
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Top error modules (range)",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "topk(10, sum by (module) (count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", level=\"ERROR\"}[$__range])))",
+          "refId": "A",
+          "queryType": "instant",
+          "instant": true
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "description": "Top 10 modules by ERROR count in the selected range."
+    },
+    {
+      "id": 9,
+      "type": "logs",
+      "title": "Recent errors",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "{job=\"jukeplayer\", app=\"jukeplayer_backend\", level=\"ERROR\"}",
+          "refId": "A",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "showCommonLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true,
+        "dedupStrategy": "none",
+        "sortOrder": "Descending"
+      },
+      "description": "Latest 100 ERROR lines."
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Album loads vs failures",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.playback_service\"} |= \"Loading playlist for album_id\" [$__interval]))",
+          "refId": "A",
+          "queryType": "range",
+          "legendFormat": "loads"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.playback_service\"} |~ \"Failed to load album_id|could not be resolved|No tracks found\" [$__interval]))",
+          "refId": "B",
+          "queryType": "range",
+          "legendFormat": "failures"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "spanNulls": false,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Playback starts vs start failures",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 20
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.media_player_service.service\"} |= \"Playing track\" [$__interval]))",
+          "refId": "A",
+          "queryType": "range",
+          "legendFormat": "track starts"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.media_player_service.service\"} |~ \"Backend failed to start playback|No stream_url\" [$__interval]))",
+          "refId": "B",
+          "queryType": "range",
+          "legendFormat": "start failures"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "spanNulls": false,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Scrobbles: success vs failure",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 28
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.media_player_service.service\"} |~ \"Submitted completed play|Sent now-playing notification\" [$__interval]))",
+          "refId": "A",
+          "queryType": "range",
+          "legendFormat": "success"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.media_player_service.service\"} |~ \"Failed to submit completed scrobble|Failed to scrobble\" [$__interval]))",
+          "refId": "B",
+          "queryType": "range",
+          "legendFormat": "failure"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "spanNulls": false,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "BT reconnect: attempts / success / failure",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 28
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.speakers.speaker_manager_service\"} |= \"lost its sink — reconnecting\" [$__interval]))",
+          "refId": "A",
+          "queryType": "range",
+          "legendFormat": "attempts"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.speakers.speaker_manager_service\"} |= \"Reconnected\" [$__interval]))",
+          "refId": "B",
+          "queryType": "range",
+          "legendFormat": "success"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.speakers.speaker_manager_service\"} |= \"Reconnect\" |= \"failed\" [$__interval]))",
+          "refId": "C",
+          "queryType": "range",
+          "legendFormat": "failure"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "spanNulls": false,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "No-silent-handoff stops",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 36
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"} |= \"no silent handoff\" [$__interval]))",
+          "refId": "A",
+          "queryType": "range",
+          "legendFormat": "stops"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "spanNulls": false,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "description": "Playback stopped because the output sink vanished; higher is a real audio problem."
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Subsonic errors and warnings",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 36
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=~\"app.music_sources.subsonic.*\", level=~\"ERROR|WARNING\"}[$__interval]))",
+          "refId": "A",
+          "queryType": "range",
+          "legendFormat": "subsonic"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "spanNulls": false,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "WebSocket: registrations / disconnects / heartbeat timeouts",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 36
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.websocket.mediaplayer_ws\"} |= \"registered\" [$__interval]))",
+          "refId": "A",
+          "queryType": "range",
+          "legendFormat": "registered"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.websocket.mediaplayer_ws\"} |= \"Client disconnected\" [$__interval]))",
+          "refId": "B",
+          "queryType": "range",
+          "legendFormat": "disconnected"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.websocket.mediaplayer_ws\"} |= \"Heartbeat send timed out\" [$__interval]))",
+          "refId": "C",
+          "queryType": "range",
+          "legendFormat": "heartbeat timeout"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "spanNulls": false,
+            "showPoints": "never",
+            "axisPlacement": "auto",
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 17,
+      "type": "logs",
+      "title": "Recent warnings",
+      "datasource": {
+        "type": "loki",
+        "uid": "ffy80la13rvnkc"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 44
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "ffy80la13rvnkc"
+          },
+          "editorMode": "code",
+          "expr": "{job=\"jukeplayer\", app=\"jukeplayer_backend\", level=~\"WARN|WARNING\"}",
+          "refId": "A",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "showCommonLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true,
+        "dedupStrategy": "none",
+        "sortOrder": "Descending"
+      },
+      "description": "Latest 100 WARN/WARNING lines. Historical warnings before 2026-11-22 lack structured labels."
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": [
+    "jukeplayer",
+    "backend",
+    "operations",
+    "logs"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Jukeplayer Backend Operations",
+  "uid": "jukeplayer-backend-ops",
+  "version": 1
+}
