@@ -30,7 +30,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"}[1h]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"}[1h])) or vector(0)",
           "refId": "A",
           "queryType": "instant",
           "instant": true
@@ -91,7 +91,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", level=\"ERROR\"}[1h]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", level=\"ERROR\"}[1h])) or vector(0)",
           "refId": "A",
           "queryType": "instant",
           "instant": true
@@ -156,7 +156,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", level=~\"WARN|WARNING\"}[1h]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", level=~\"WARN|WARNING\"}[1h])) or vector(0)",
           "refId": "A",
           "queryType": "instant",
           "instant": true
@@ -225,7 +225,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"} |= \"Jukebox app startup complete\" [$__range]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"} |= \"Jukebox app startup complete\" [$__range])) or vector(0)",
           "refId": "A",
           "queryType": "instant",
           "instant": true
@@ -562,7 +562,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.playback_service\"} |~ \"Failed to load album_id|could not be resolved|No tracks found\" [$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.playback_service\"} |~ \"Failed to load album_id|could not be resolved|No tracks found\" [$__interval])) or vector(0)",
           "refId": "B",
           "queryType": "range",
           "legendFormat": "failures"
@@ -630,7 +630,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.media_player_service.service\"} |~ \"Backend failed to start playback|No stream_url\" [$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.media_player_service.service\"} |~ \"Backend failed to start playback|No stream_url\" [$__interval])) or vector(0)",
           "refId": "B",
           "queryType": "range",
           "legendFormat": "start failures"
@@ -687,7 +687,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.media_player_service.service\"} |~ \"Submitted completed play|Sent now-playing notification\" [$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"} |~ \"Submitted completed play|Sent now-playing notification\" [$__interval])) or vector(0)",
           "refId": "A",
           "queryType": "range",
           "legendFormat": "success"
@@ -698,7 +698,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.playback.media_player_service.service\"} |~ \"Failed to submit completed scrobble|Failed to scrobble\" [$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"} |~ \"Failed to submit track|Failed to send 'now playing'|Failed to scrobble track|Failed to submit completed scrobble|Failed to scrobble\" [$__interval])) or vector(0)",
           "refId": "B",
           "queryType": "range",
           "legendFormat": "failure"
@@ -766,7 +766,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.speakers.speaker_manager_service\"} |= \"Reconnected\" [$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.speakers.speaker_manager_service\"} |= \"Reconnected\" [$__interval])) or vector(0)",
           "refId": "B",
           "queryType": "range",
           "legendFormat": "success"
@@ -777,7 +777,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.speakers.speaker_manager_service\"} |= \"Reconnect\" |= \"failed\" [$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.speakers.speaker_manager_service\"} |= \"Reconnect\" |= \"failed\" [$__interval])) or vector(0)",
           "refId": "C",
           "queryType": "range",
           "legendFormat": "failure"
@@ -834,7 +834,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"} |= \"no silent handoff\" [$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\"} |= \"no silent handoff\" [$__interval])) or vector(0)",
           "refId": "A",
           "queryType": "range",
           "legendFormat": "stops"
@@ -892,7 +892,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=~\"app.music_sources.subsonic.*\", level=~\"ERROR|WARNING\"}[$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=~\"app.music_sources.subsonic.*\", level=~\"ERROR|WARNING\"}[$__interval])) or vector(0)",
           "refId": "A",
           "queryType": "range",
           "legendFormat": "subsonic"
@@ -960,7 +960,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.websocket.mediaplayer_ws\"} |= \"Client disconnected\" [$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.websocket.mediaplayer_ws\"} |= \"Client disconnected\" [$__interval])) or vector(0)",
           "refId": "B",
           "queryType": "range",
           "legendFormat": "disconnected"
@@ -971,7 +971,7 @@
             "uid": "ffy80la13rvnkc"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.websocket.mediaplayer_ws\"} |= \"Heartbeat send timed out\" [$__interval]))",
+          "expr": "sum(count_over_time({job=\"jukeplayer\", app=\"jukeplayer_backend\", module=\"app.websocket.mediaplayer_ws\"} |= \"Heartbeat send timed out\" [$__interval])) or vector(0)",
           "refId": "C",
           "queryType": "range",
           "legendFormat": "heartbeat timeout"
