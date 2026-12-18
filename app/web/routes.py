@@ -764,8 +764,8 @@ async def kiosk_clients_partial(request: Request):
     client_info = ccs.to_dict()
     for client_id, client_data in client_info.items():
         speaker_name = client_data.get("speaker_name")
-        speaker_info = ss.get_speaker(speaker_name=speaker_name).to_dict() if speaker_name else None
-        client_data["speaker_info"] = speaker_info
+        speaker = ss.get_speaker(speaker_name=speaker_name) if speaker_name else None
+        client_data["speaker_info"] = speaker.to_dict() if speaker else None
         client_info[client_id] = client_data
 
     # control_clients_service = get_service("control_clients_service")

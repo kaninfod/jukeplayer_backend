@@ -93,6 +93,18 @@ async def test_assign_speaker_for_unknown_client_leaves_no_ghost():
     assert "ghost-id" not in speaker.clients
 
 
+async def test_assign_unknown_speaker_clears_stale_speaker_name():
+    client = make_client("client-a")
+    client.speaker_name = "living_room"
+    broker = make_broker({"client-a": client}, {"kitchen": make_speaker("kitchen")})
+
+    event = Event(EventType.ASSIGN_SPEAKER, {"client_id": "client-a", "speaker_name": "living_room"})
+    result = await broker.handle_assign_speaker(event)
+
+    assert result["ok"] is False
+    assert client.speaker_name is None
+
+
 async def test_assign_speaker_sets_speaker_name_and_broadcasts():
     ws = MagicMock()
     send_callback = AsyncMock()

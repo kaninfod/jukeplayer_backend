@@ -108,6 +108,14 @@ class SpeakerBrokerService:
                 await self.broadcast_clients_count_to_clients(old_speaker)
             return {"ok": True, "speaker": speaker.speaker_name,
                     "message": f"Client '{client_id}' assigned to '{speaker.speaker_name}'"}
+
+        # The client was registered with a speaker name that is not in the
+        # registry (e.g. a stale ESP32 device_id). Do not leave that name on
+        # the live client: it makes every client-list lookup try to resolve a
+        # nonexistent speaker. Detach it instead.
+        client = self.control_clients._clients.get(client_id)
+        if client is not None:
+            client.speaker_name = None
         return {"ok": False, "error": f"Unknown speaker '{speaker_name}'"}
 
     async def handle_speaker_removed(self, removed_speaker):

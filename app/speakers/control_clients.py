@@ -28,9 +28,14 @@ class ControlClient:
         self.ws_active = True 
 
 
-    def to_dict(self):
+    def to_dict(self, include_config: bool = False):
+        """Serialize the client without leaking its full device config.
 
-        return {
+        The config can contain Wi-Fi/WebREPL credentials; callers that
+        genuinely need it (the configure page reads `client.config` directly)
+        must opt in explicitly.
+        """
+        data = {
             "client_id": self.client_id,
             "client_type": self.client_type,
             "user_name": self.user_name,
@@ -38,10 +43,12 @@ class ControlClient:
             "connected_at": self.connected_at.isoformat(),
             "client_ip": self.client_ip,
             "speaker_name": self.speaker_name,
-            "config": self.config,
             "tft_refresh_splits": self.tft_refresh_splits,
             "ws_active": self.ws_active
         }
+        if include_config:
+            data["config"] = self.config
+        return data
 
 
 class ControlClientsService:
